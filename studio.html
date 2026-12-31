@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Site editor · Susu 蘇子誠</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="content.js"></script>
+  <script defer src="works-data.js"></script>
+  <script defer src="appearance.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <a class="wordmark" href="index.html" data-wordmark>susu <span lang="zh-Hant">蘇子誠</span></a>
+    <nav aria-label="Studio navigation"><a href="index.html">View site</a></nav>
+  </header>
+  <main class="shell studio">
+    <header class="studio-heading">
+      <div>
+        <h1 class="page-title">Site editor</h1>
+        <p id="summary">Draft changes are stored in this browser. Save them to the site folder or download an update for GitHub.</p>
+      </div>
+      <div class="actions" aria-label="Save changes">
+        <button type="button" id="save-folder" hidden>Save to site folder</button>
+        <button type="button" id="download" class="primary">Download update</button>
+      </div>
+    </header>
+    <div class="studio-tabbar" aria-label="Content type">
+      <button type="button" data-tab="works" aria-pressed="true">Works</button>
+      <button type="button" data-tab="shows" aria-pressed="false">Exhibitions</button>
+      <button type="button" data-tab="slides" aria-pressed="false">Homepage slides</button>
+      <button type="button" data-tab="about" aria-pressed="false">About</button>
+      <button type="button" data-tab="writing" aria-pressed="false">Writing</button>
+      <button type="button" data-tab="appearance" aria-pressed="false">Appearance</button>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="studio-grid">
+      <aside aria-label="Entries">
+        <button type="button" id="add">Add work</button>
+        <ol id="entries"></ol>
+      </aside>
+      <section id="entry-panel" aria-label="Edit entry"></section>
+    </div>
+  </main>
+  <dialog id="preview">
+    <header>
+      <h2>Draft preview</h2>
+      <button type="button" id="close-preview">Close preview</button>
+    </header>
+    <iframe title="Draft website preview" allow="autoplay"></iframe>
+  </dialog>
+  <dialog id="remove-dialog">
+    <form method="dialog">
+      <h2 id="remove-title"></h2>
+      <p id="remove-text"></p>
+      <div class="actions">
+        <button value="cancel" autofocus>Cancel</button>
+        <button value="remove" class="primary">Remove</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,114 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <script>
-    if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-        window.location.href = "mobile.html";
-    }
-</script>
-
-    <title>Susu</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exhibitions, moving image and installation by Susu 蘇子誠, an artist working between Taiwan and Aotearoa.">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Susu 蘇子誠">
+  <meta property="og:description" content="Exhibitions, moving image and installation.">
+  <meta property="og:image" content="https://susu.earth/assets/family-time-01.webp">
+  <title>Susu 蘇子誠</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="works-data.js"></script>
+  <script defer src="appearance.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
-    <!-- Fullscreen Video Background -->
-    <video id="backgroundVideo" autoplay loop muted playsinline>
-        <source src="main.webm" type="video/webm">
-        Your browser does not support the video tag.
-    </video>
-
-    <!-- Main Logo -->
-<!-- Main Logo as a Link to the Landing Page -->
-<a href="index.html" class="menu-logo" id="menuLogo">susu 蘇子誠</a>
-    <!-- Overlay Menu (Hidden by Default) -->
-<div class="overlay-menu" id="overlayMenu">
-    <div class="menu-content">
-        <h2 class="menu-subtitle1">exhibitions</h2> <!-- New Subtitle -->
-        <ul class="title-list">
-            <li class="title-item" onclick="loadExhibition('exhibitionA')">
-                the calm wind shapes the boat
-                <span class="extra-info">Blue Oyster Art Project Space, Ōtepoti Dunedin, Aotearoa NZ</span>
-                <span class="extra-info">2024</span>
-            </li>
-            <li class="title-item" onclick="loadExhibition('exhibitionB')">
-                and my roarings are poured out like the waters
-                <span class="extra-info">Robert Heald Gallery, Te Whanganui-a-Tara Wellington, NZ</span>
-                <span class="extra-info">2023</span>
-            </li>
-
-            <li class="title-item" onclick="loadExhibition('exhibitionC')">
-                Rooting for you
-                <span class="extra-info">SCAPE Public Art, Ōtautahi Christchurch, NZ</span>
-                <span class="extra-info">2023</span>
-            </li>
-            <li class="title-item" onclick="loadExhibition('exhibitionD')">
-                Between the Gift and its Reprisal
-                <span class="extra-info">Artspace Aotearoa, Tāmaki Makaurau Auckland, Aotearoa NZ</span>
-                <span class="extra-info">2022</span>
-            </li>
-            <li class="title-item" onclick="loadExhibition('exhibitionE')">
-                Music Video
-                <span class="extra-info">play_station, Te Whanganui-a-Tara Wellington, Aotearoa NZ</span>
-                <span class="extra-info">2022</span>
-            </li>
-            <li class="title-item" onclick="loadExhibition('exhibitionF')">
-                The Moon and the Pavement
-                <span class="extra-info">The Physics Room and Ashburton Art Gallery, Hakatere Ashburton, Aotearoa NZ</span>
-                <span class="extra-info">2022</span>
-            </li>
-            <li class="title-item" onclick="loadExhibition('exhibitionG')">
-                promising.space
-                <span class="extra-info">Window Gallery, Tāmaki Makaurau Auckland, Aotearoa NZ</span>
-                <span class="extra-info">2021</span>
-            </li>
-
-        </ul>
-
-
-        <h2 class="menu-subtitle">✦</h2>
-<ul class="title-list">
-    <li class="title-item">
-        <a href="https://www.circuit.org.nz/artist/susu" target="_blank">video works</a>
-    </li>
-</ul>
-<ul class="title-list">
-    <li class="title-item" onclick="loadPress()">
-        press
-    </li>
-    <li class="title-item" onclick="loadContact()">
-        contact
-    </li>
-</ul>
-
-        <ul class="title-list">
-    <li class="title-item">
-        <a href="https://drive.google.com/file/d/1AZomHCmFn1wcooZ-nijAouUKhHpjgIIH/view?usp=sharing" target="_blank">CV</a>
-    </li>
-
-        </ul>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="./index.html" data-wordmark aria-label="Susu 蘇子誠, home">susu <span lang="zh-Hant">蘇子誠</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#works">Works</a>
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <noscript><p>Please enable JavaScript to browse the exhibition archive.</p></noscript>
+  </main>
+  <footer class="site-footer shell">
+    <a class="footer-name" href="./index.html" data-wordmark>susu <span lang="zh-Hant">蘇子誠</span></a>
+    <a href="#top">Back to top</a>
+  </footer>
+  <template id="home">
+    <section class="feature" aria-label="Selected work" aria-roledescription="carousel">
+      <div class="feature-frame">
+        <div class="stage"></div>
+        <button class="feature-play" type="button" hidden>Play video</button>
+      </div>
+      <div class="feature-bar">
+        <div class="feature-credit"></div>
+        <span class="slide-count"></span>
+      </div>
+      <p class="sr-only" role="status"></p>
+    </section>
+    <section class="archive" id="works" tabindex="-1">
+      <div class="section-heading">
+        <h1>Works <span lang="zh-Hant" data-works-zh>作品</span></h1>
+        <p class="archive-range"></p>
+      </div>
+      <div class="archive-list"></div>
+    </section>
+  </template>
+  <dialog id="image-viewer" aria-label="Artwork image viewer">
+    <div class="viewer-toolbar">
+      <div class="viewer-navigation">
+        <button type="button" data-viewer="previous">Previous</button>
+        <button type="button" data-viewer="next">Next</button>
+        <span class="viewer-count" aria-live="polite"></span>
+      </div>
+      <div class="viewer-navigation">
+        <button type="button" data-viewer="zoom" aria-pressed="false">Zoom in</button>
+        <button type="button" data-viewer="close" autofocus>Close</button>
+      </div>
     </div>
-
-<!-- Exhibition Content Area (Hidden Initially) -->
-<div class="exhibition-content" id="exhibitionContent">
-    <!-- Example of image-wrapper structure within exhibition content -->
-    <div class="image-wrapper">
-        <img src="CalmWind1.jpg" alt="Image 1 description">
-        <div class="image-info">Still from website, photo, text, animation.</div>
-    </div>
-    <!-- Additional image-wrapper divs will be added by JavaScript -->
-</div>
-
-
-    <!-- Video Credit -->
-    <div class="video-credit">video excerpt from 'the calm wind shapes the boat' 2024.</div>
-
-    <script src="script.js"></script>
+    <div class="viewer-stage" tabindex="0" aria-label="Image area"></div>
+    <p class="viewer-caption"></p>
+  </dialog>
 </body>
 </html>
