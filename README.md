@@ -47,7 +47,7 @@ Click any exhibition photograph to open the image viewer. The viewer supports zo
 
 ## First deployment
 
-Merge the contents of this folder into the root of [susu-stack/susu.earth](https://github.com/susu-stack/susu.earth). The redesigned `index.html` and `style.css` replace the existing versions, and `mobile.html` redirects old mobile links to the new responsive homepage. Keep the repository’s `CNAME` and the standalone `the-calm-wind-shapes-the-boat/` artwork directory. The redesigned site includes optimized copies of the media it uses in `assets/`.
+Merge the contents of this folder into the root of [susu-stack/susu.earth](https://github.com/susu-stack/susu.earth). The redesigned `index.html` replaces the existing version and uses `portfolio.css` (a new filename to avoid stale browser caches), and `mobile.html` redirects old mobile links to the new responsive homepage. Keep the repository’s `CNAME` and the standalone `the-calm-wind-shapes-the-boat/` artwork directory. The redesigned site includes optimized copies of the media it uses in `assets/`.
 
 Publish `assets/` and all website scripts, including `works-data.js`, alongside `index.html`, preserving filename case. After adding local media in the editor, commit any new files in `assets/uploads/` together with the updated `content.js`. External image and video links should use public HTTPS URLs to the media files.
 
