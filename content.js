@@ -721,7 +721,7 @@ window.portfolioContent = {
       }
     ],
     "email": "susu.tzucheng@gmail.com",
-    "instagram": "https://www.instagram.com/susu_y2k/"
+    "instagram": "https://www.instagram.com/susu_menthol_jade/"
   },
   "press": [
     {
