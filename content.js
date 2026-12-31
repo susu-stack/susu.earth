@@ -94,6 +94,21 @@ window.portfolioContent = {
       ]
     },
     {
+      "slug": "zhuwei-fude-temple-2025",
+      "title": "Group exhibition",
+      "titleZh": "",
+      "year": "2025",
+      "venue": "Zhuwei Fude Temple 竹圍福德宮",
+      "location": "Taiwan",
+      "kind": "",
+      "dates": "",
+      "description": "",
+      "descriptionZh": "",
+      "credits": "",
+      "links": [],
+      "media": []
+    },
+    {
       "slug": "the-calm-wind-shapes-the-boat",
       "title": "the calm wind shapes the boat",
       "titleZh": "",
@@ -887,6 +902,61 @@ window.portfolioContent = {
       ],
       "cover": "",
       "subtitle": "MSJD Gallery"
+    },
+    {
+      "slug": "offerings",
+      "title": "Offerings",
+      "titleZh": "",
+      "year": "2025",
+      "kind": "Sculpture",
+      "medium": "Wax, pigment",
+      "description": "At Zhuwei Fude Temple, I noticed surveillance photographs documenting offerings being removed from the altar. I began to wonder what makes a fruit an offering: its material form, or the immaterial presence it gains through prayer? I bought fruit from the neighbouring market, offered it to the deity, and later cast it in green-pigmented wax.\n\nI approach offering and mould-making as two ways of producing a duplicate: one through belief, the other through material and technique. Wax, which can be melted and recast, becomes a transitional material trace of these translations between the altar and the studio.",
+      "descriptionZh": "",
+      "credits": "",
+      "links": [],
+      "groups": [
+        {
+          "show": "",
+          "title": "",
+          "medium": "",
+          "description": "",
+          "layout": "lead",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/works/offerings-01.webp",
+              "alt": "Cluster of pale-green wax fruit casts",
+              "caption": "Offerings, 2025. Studio documentation.",
+              "width": 2400,
+              "height": 1602
+            },
+            {
+              "type": "image",
+              "src": "assets/works/offerings-02.webp",
+              "alt": "Single pale-green wax fruit cast",
+              "caption": "Offerings, 2025. Studio documentation.",
+              "width": 2400,
+              "height": 1602
+            },
+            {
+              "type": "image",
+              "src": "assets/works/offerings-03.webp",
+              "alt": "Three pale-green wax fruit casts arranged together",
+              "caption": "Offerings, 2025. Studio documentation.",
+              "width": 2400,
+              "height": 1602
+            }
+          ]
+        },
+        {
+          "show": "zhuwei-fude-temple-2025",
+          "title": "",
+          "medium": "",
+          "description": "",
+          "sources": []
+        }
+      ],
+      "cover": "assets/works/offerings-01.webp"
     },
     {
       "slug": "the-calm-wind-shapes-the-boat",
