@@ -477,6 +477,45 @@
     return rows;
   }
 
+  // Short labels in public galleries; the full documentation remains in the media data and image viewer.
+  const galleryCaptionLabels = new Map(Object.entries({
+    "Family Time 家庭時間, installation view.": "Installation view",
+    "Family Time 家庭時間, detail.": "Detail view",
+    "Exhibition documentation.": "Exhibition documentation",
+    "Website still.": "Website still",
+    "Seeing a reflection, 2023, plaster, diatomaceous earth and fiberglass (edition of 3), 95 x 67.5 x 3cm": "Seeing a reflection — Installation view",
+    "Seeing a reflection (detail), 2023, plaster, diatomaceous earth and fiberglass (edition of 3)": "Seeing a reflection — Detail view",
+    "Walking under a spectrum, 2023, plaster and diatomaceous earth (unique edition of 13), 12.5 x 10 x 10cm each": "Walking under a spectrum — Installation view",
+    "Walking under a spectrum (detail), 2023, plaster and diatomaceous earth (unique edition of 13)": "Walking under a spectrum — Detail view",
+    "Flying past a beam, 2023, PLA and ready made rubber foot, 352 x 6 x 6cm": "Flying past a beam — Installation view",
+    "Research image, epoxy resin, photosensitive crystal (strontium aluminate)": "Research image",
+    "‘Remember to Dive 回溯潛水’ (detail), Video projection (08:45 min), plaster, soft pastel, fiberglass, water; coins from viewer interaction.": "Detail view",
+    "‘Remember to Dive 回溯潛水’ (installation view), plaster, soft pastel, fiberglass, water.": "Installation view",
+    "Video projection (6:30 min), sound (4:30 min), laser cut MDF, soft pastel, steel, acrylic wheels. Image Courtesy of play_station.": "Installation view · Courtesy of play_station",
+    "Remember to Dive 回溯潛水 (video still), 2022.": "Video still",
+    "The moon and the pavement (installation view), 2022. Photo by Nancy Zhou.": "Installation view · Photo: Nancy Zhou",
+    "promising.space (still), 2021, HTML website. Window Gallery Online, 2021.": "Website still",
+    "Proof of Living, MFA (New Media Art) Degree Show, installation view.": "Installation view",
+    "Catch Me if You Can, detail of the laser-engraved crystal sphere.": "Detail view",
+    "Catch Me if You Can, cast cement at the base of the fountain.": "Detail view",
+    "Catch Me if You Can, fountain detail.": "Detail view",
+    "Months of Longing, acrylic vessel installed on the gallery wall.": "Installation view",
+    "Months of Longing, detail of the vessel.": "Detail view",
+    "Months of Longing, disposable contact lenses suspended in water.": "Detail view",
+    "Story (1), installation view with the suspended braid.": "Installation view",
+    "Story (1), detail of the two e-paper displays.": "Detail view",
+    "Proof of Living, installation view of the identity photographs.": "Installation view",
+    "Proof of Living, detail of the photographs on the metal mount.": "Detail view",
+    "BMW Fortnite Drug Dealer, detail.": "Detail view",
+    "BMW Fortnite Drug Dealer, installation view at MSJD Gallery.": "Installation view",
+    "University of Politics, photographed from above at MSJD Gallery.": "Installation view",
+    "University of Politics, installation view at MSJD Gallery.": "Installation view",
+    "Coco and Aiai, installation detail at Te Tuhi. Image courtesy of Te Tuhi.": "Detail view · Courtesy of Te Tuhi",
+    "Video excerpt from the calm wind shapes the boat, Blue Oyster, 2024.": "Video excerpt",
+    "Offerings, 2025. Studio documentation.": "Studio documentation",
+    "Coco and Aiai, video still.": "Video still"
+  }));
+
   function renderGallery(items, context = "", layout = "auto", align = "center") {
     const gallery = el("div", "gallery");
     gallery.dataset.layout = ["stack", "two", "three", "lead"].includes(layout) ? layout : "auto";
@@ -526,7 +565,7 @@
         }
         if (item.caption || context) {
           const caption = el("figcaption");
-          if (item.caption) caption.append(el("span", "image-caption", item.caption));
+          if (item.caption) caption.append(el("span", "image-caption", galleryCaptionLabels.get(item.caption) || item.caption));
           if (context) caption.append(el("span", "image-exhibition", context));
           figure.append(caption);
         }
