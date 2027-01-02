@@ -242,6 +242,11 @@
       field("Exhibition dates", entry, "dates"),
       field("Venue", entry, "venue"),
       field("City and country", entry, "location"),
+      field("Venue in Chinese", entry, "venueZh"),
+      field("City and country in Chinese", entry, "locationZh"),
+      field("Exhibition dates in Chinese", entry, "datesZh"),
+      field("Format in Chinese", entry, "kindZh"),
+      field("Credits in Chinese", entry, "creditsZh", { long: true }),
       field("Format", entry, "kind", { placeholder: "Solo exhibition, screening, group exhibition…" }),
       field("Credits", entry, "credits", { long: true, rows: 2 }),
       field("Description in English", entry, "description", { long: true }),
@@ -353,9 +358,11 @@
       field("Type of work", work, "kind", { placeholder: "Moving image, sculpture, installation…", onChange: renderList }),
       field("Works thumbnail", work, "cover", { choices: [["", "First image"], ...coverChoices], full: true }),
       field("Medium and duration", work, "medium", { long: true, rows: 2, full: true }),
+      field("Medium and duration in Chinese", work, "mediumZh", { long: true, rows: 2, full: true }),
       field("Description", work, "description", { long: true, rows: 5, full: true }),
       field("Description in Chinese", work, "descriptionZh", { long: true, full: true }),
-      field("Work credits", work, "credits", { full: true })
+      field("Work credits", work, "credits", { full: true }),
+      field("Work credits in Chinese", work, "creditsZh", { full: true })
     );
     panel.append(order, fields);
 
@@ -393,7 +400,10 @@
         field("Text alignment", group, "textAlign", { defaultValue: "left", choices: alignments }),
         field("Image alignment", group, "imageAlign", { defaultValue: "center", choices: alignments }),
         field("Installation medium or dimensions", group, "medium", { full: true }),
-        field("Installation description", group, "description", { long: true, rows: 3, full: true })
+        field("Installation description", group, "description", { long: true, rows: 3, full: true }),
+        field("Installation title in Chinese", group, "titleZh"),
+        field("Installation medium in Chinese", group, "mediumZh", { full: true }),
+        field("Installation description in Chinese", group, "descriptionZh", { long: true, rows: 3, full: true })
       );
       box.append(groupFields);
       if (show) {

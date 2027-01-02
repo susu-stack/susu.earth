@@ -22,11 +22,11 @@ In slideshow mode, visitors can click the artwork to advance, use the left and r
 
 ## Edit About
 
-Open **About** in the editor to edit the biography, CV, links, contact information (email, Instagram and other links), and selected press. Contact information appears alongside the About links on the public page. Use **Save to site folder** or **Download update** when ready.
+Open **About** in the editor to edit the biography, CV, links, contact information (email, Instagram and other links), and selected press. The top navigation CV link uses the About link labelled CV. Contact information appears alongside the About links on the public page. Use **Save to site folder** or **Download update** when ready.
 
 ## Add writing
 
-**Writing** appears below Works on the homepage and in the main menu. Either list opens a separate reader page for each entry. In **Studio → Writing**, add a title and optional date, publication credit, publication website link, or summary. The publication website link is displayed above the document reader.
+**Writing** appears below Works on the homepage. The list opens a separate reader page for each entry. In **Studio → Writing**, add a title and optional date, publication credit, publication website link, or summary. The publication website link is displayed above the document reader.
 
 For a copy-resistant document reader:
 

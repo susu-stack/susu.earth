@@ -8,6 +8,7 @@
   const preview = window.parent !== window && new URLSearchParams(location.search).has("studio-preview");
   let content = window.portfolioContent && window.preparePortfolioWorks(window.portfolioContent);
   let activePage = "";
+  let workLanguage = "en";
   let theme;
   let siteTitle;
   let stopFeature = () => {};
@@ -23,6 +24,9 @@
     siteTitle = appearance.updateWordmarks(theme);
     document.querySelector('meta[name="theme-color"]').content = theme.background;
     document.querySelector('meta[property="og:title"]').content = siteTitle;
+    const cv = (content.artist.links || []).find(item => item.label?.trim().toLowerCase() === "cv");
+    const cvLink = document.querySelector("[data-cv-link]");
+    if (cvLink && cv) cvLink.href = externalUrl(cv.url) || "susu-cv.pdf";
   }
 
   function el(tag, className = "", text = "") {
@@ -38,10 +42,10 @@
     return a;
   }
 
-  function appendExternalLinks(container, items) {
+  function appendExternalLinks(container, items, chinese = false) {
     for (const item of items) {
       const href = externalUrl(item.url);
-      const label = item.label?.trim();
+      const label = (chinese ? item.labelZh || item.label : item.label)?.trim();
       if (href && label) container.append(link(label, href));
     }
   }
@@ -70,7 +74,7 @@
     const blob = parsed.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
     return blob ? "https://raw.githubusercontent.com/" + blob.slice(1).join("/") : resolved;
   }
-  const externalUrl = value => url(value, ["https:", "http:"]);
+  const externalUrl = value => value === "susu-cv.pdf" ? new URL(value, location.href).href : url(value, ["https:", "http:"], true);
   const showLink = slug => "#show=" + encodeURIComponent(slug);
   const workLink = slug => "#work=" + encodeURIComponent(slug);
   const showList = () => [...content.shows].sort((a, b) => Number(b.year) - Number(a.year));
@@ -477,51 +481,55 @@
     return rows;
   }
 
-  // Short labels in public galleries; the full documentation remains in the media data and image viewer.
-  const galleryCaptionLabels = new Map(Object.entries({
-    "Family Time 家庭時間, installation view.": "Installation view",
-    "Family Time 家庭時間, detail.": "Detail view",
-    "Exhibition documentation.": "Exhibition documentation",
-    "Website still.": "Website still",
-    "Seeing a reflection, 2023, plaster, diatomaceous earth and fiberglass (edition of 3), 95 x 67.5 x 3cm": "Seeing a reflection — Installation view",
-    "Seeing a reflection (detail), 2023, plaster, diatomaceous earth and fiberglass (edition of 3)": "Seeing a reflection — Detail view",
-    "Walking under a spectrum, 2023, plaster and diatomaceous earth (unique edition of 13), 12.5 x 10 x 10cm each": "Walking under a spectrum — Installation view",
-    "Walking under a spectrum (detail), 2023, plaster and diatomaceous earth (unique edition of 13)": "Walking under a spectrum — Detail view",
-    "Flying past a beam, 2023, PLA and ready made rubber foot, 352 x 6 x 6cm": "Flying past a beam — Installation view",
-    "Research image, epoxy resin, photosensitive crystal (strontium aluminate)": "Research image",
-    "‘Remember to Dive 回溯潛水’ (detail), Video projection (08:45 min), plaster, soft pastel, fiberglass, water; coins from viewer interaction.": "Detail view",
-    "‘Remember to Dive 回溯潛水’ (installation view), plaster, soft pastel, fiberglass, water.": "Installation view",
-    "Video projection (6:30 min), sound (4:30 min), laser cut MDF, soft pastel, steel, acrylic wheels. Image Courtesy of play_station.": "Installation view · Courtesy of play_station",
-    "Remember to Dive 回溯潛水 (video still), 2022.": "Video still",
-    "The moon and the pavement (installation view), 2022. Photo by Nancy Zhou.": "Installation view · Photo: Nancy Zhou",
-    "promising.space (still), 2021, HTML website. Window Gallery Online, 2021.": "Website still",
-    "Proof of Living, MFA (New Media Art) Degree Show, installation view.": "Installation view",
-    "Catch Me if You Can, detail of the laser-engraved crystal sphere.": "Detail view",
-    "Catch Me if You Can, cast cement at the base of the fountain.": "Detail view",
-    "Catch Me if You Can, fountain detail.": "Detail view",
-    "Months of Longing, acrylic vessel installed on the gallery wall.": "Installation view",
-    "Months of Longing, detail of the vessel.": "Detail view",
-    "Months of Longing, disposable contact lenses suspended in water.": "Detail view",
-    "Story (1), installation view with the suspended braid.": "Installation view",
-    "Story (1), detail of the two e-paper displays.": "Detail view",
-    "Proof of Living, installation view of the identity photographs.": "Installation view",
-    "Proof of Living, detail of the photographs on the metal mount.": "Detail view",
-    "BMW Fortnite Drug Dealer, detail.": "Detail view",
-    "BMW Fortnite Drug Dealer, installation view at MSJD Gallery.": "Installation view",
-    "University of Politics, photographed from above at MSJD Gallery.": "Installation view",
-    "University of Politics, installation view at MSJD Gallery.": "Installation view",
-    "Coco and Aiai, installation detail at Te Tuhi. Image courtesy of Te Tuhi.": "Detail view · Courtesy of Te Tuhi",
-    "Video excerpt from the calm wind shapes the boat, Blue Oyster, 2024.": "Video excerpt",
-    "Offerings, 2025. Studio documentation.": "Studio documentation",
-    "Coco and Aiai, video still.": "Video still"
-  }));
+  const galleryCaptionLabels = {
+  "Family Time 家庭時間, installation view.": "Installation view",
+  "Family Time 家庭時間, detail.": "Detail view",
+  "Exhibition documentation.": "Exhibition documentation",
+  "Website still.": "Website still",
+  "Seeing a reflection, 2023, plaster, diatomaceous earth and fiberglass (edition of 3), 95 x 67.5 x 3cm": "Seeing a reflection — Installation view",
+  "Seeing a reflection (detail), 2023, plaster, diatomaceous earth and fiberglass (edition of 3)": "Seeing a reflection — Detail view",
+  "Walking under a spectrum, 2023, plaster and diatomaceous earth (unique edition of 13), 12.5 x 10 x 10cm each": "Walking under a spectrum — Installation view",
+  "Walking under a spectrum (detail), 2023, plaster and diatomaceous earth (unique edition of 13)": "Walking under a spectrum — Detail view",
+  "Flying past a beam, 2023, PLA and ready made rubber foot, 352 x 6 x 6cm": "Flying past a beam — Installation view",
+  "Installation view": "Installation view",
+  "Research image, epoxy resin, photosensitive crystal (strontium aluminate)": "Research image",
+  "‘Remember to Dive 回溯潛水’ (detail), Video projection (08:45 min), plaster, soft pastel, fiberglass, water; coins from viewer interaction.": "Detail view",
+  "‘Remember to Dive 回溯潛水’ (installation view), plaster, soft pastel, fiberglass, water.": "Installation view",
+  "Video projection (6:30 min), sound (4:30 min), laser cut MDF, soft pastel, steel, acrylic wheels. Image Courtesy of play_station.": "Installation view · Courtesy of play_station",
+  "Remember to Dive 回溯潛水 (video still), 2022.": "Video still",
+  "The moon and the pavement (installation view), 2022. Photo by Nancy Zhou.": "Installation view · Photo: Nancy Zhou",
+  "promising.space (still), 2021, HTML website. Window Gallery Online, 2021.": "Website still",
+  "Proof of Living, MFA (New Media Art) Degree Show, installation view.": "Installation view",
+  "Catch Me if You Can, detail of the laser-engraved crystal sphere.": "Detail view",
+  "Catch Me if You Can, cast cement at the base of the fountain.": "Detail view",
+  "Catch Me if You Can, fountain detail.": "Detail view",
+  "Months of Longing, acrylic vessel installed on the gallery wall.": "Installation view",
+  "Months of Longing, detail of the vessel.": "Detail view",
+  "Months of Longing, disposable contact lenses suspended in water.": "Detail view",
+  "Story (1), installation view with the suspended braid.": "Installation view",
+  "Story (1), detail of the two e-paper displays.": "Detail view",
+  "Proof of Living, installation view of the identity photographs.": "Installation view",
+  "Proof of Living, detail of the photographs on the metal mount.": "Detail view",
+  "BMW Fortnite Drug Dealer, detail.": "Detail view",
+  "BMW Fortnite Drug Dealer, installation view at MSJD Gallery.": "Installation view",
+  "University of Politics, photographed from above at MSJD Gallery.": "Installation view",
+  "University of Politics, installation view at MSJD Gallery.": "Installation view",
+  "Coco and Aiai, installation detail at Te Tuhi. Image courtesy of Te Tuhi.": "Detail view · Courtesy of Te Tuhi",
+  "Offerings, 2025. Studio documentation.": "Studio documentation",
+  "Coco and Aiai, video still.": "Video still"
+};
+  const captionLabelsZh = {"Installation view":"裝置現場","Detail view":"作品局部","Studio documentation":"工作室紀錄","Exhibition documentation":"展覽紀錄","Research image":"研究影像","Website still":"網站畫面","Video still":"錄像截圖","Video excerpt":"錄像節選","Courtesy of":"圖片提供：","Photo:":"攝影："};
+  function galleryCaption(item, chinese = false) {
+    const caption = galleryCaptionLabels[item.caption] || item.caption || "";
+    return chinese ? Object.entries(captionLabelsZh).reduce((text, [en, zh]) => text.replace(en, zh), caption) : caption;
+  }
 
-  function renderGallery(items, context = "", layout = "auto", align = "center") {
+  function renderGallery(items, context = "", layout = "auto", align = "center", chinese = false) {
     const gallery = el("div", "gallery");
     gallery.dataset.layout = ["stack", "two", "three", "lead"].includes(layout) ? layout : "auto";
     gallery.dataset.align = ["left", "right"].includes(align) ? align : "center";
     const images = items.filter(item => item.type !== "video" && mediaUrl(item.src)).map(item =>
-      context ? { ...item, caption: [item.caption, context].filter(Boolean).join("\n") } : item
+      context ? { ...item, caption: [galleryCaption(item, chinese), context].filter(Boolean).join("\n") } : item
     );
     let imageIndex = 0;
     for (const plan of galleryRows(items, gallery.dataset.layout)) {
@@ -565,7 +573,7 @@
         }
         if (item.caption || context) {
           const caption = el("figcaption");
-          if (item.caption) caption.append(el("span", "image-caption", galleryCaptionLabels.get(item.caption) || item.caption));
+          if (item.caption) caption.append(el("span", "image-caption", galleryCaption(item, chinese)));
           if (context) caption.append(el("span", "image-exhibition", context));
           figure.append(caption);
         }
@@ -620,11 +628,14 @@
     const index = content.works.findIndex(work => work.slug === slug);
     if (index < 0) return renderMissing("Work unavailable");
     const work = content.works[index];
+    const chinese = workLanguage === "zh-Hant";
+    const info = (entry, key) => chinese ? entry[key + "Zh"] || entry[key] : entry[key];
     const exhibitions = new Map(content.shows.map(show => [show.slug, show]));
     const shows = workExhibitions(work, exhibitions);
     const primary = shows.length === 1 && work.groups.filter(group => group.show === shows[0].slug && group.title).length > 1
       ? shows[0] : null;
     const page = el("article", "detail work-detail");
+    page.lang = workLanguage;
     const header = el("header", shows.length ? "work-intro" : "work-intro work-intro-no-history");
     const heading = el("div", "work-context");
     heading.append(el("h1", "page-title", work.title));
@@ -634,28 +645,48 @@
       heading.append(title);
     }
     const showMatchesWork = primary?.title.trim().toLowerCase() === work.title.trim().toLowerCase();
-    const subtitle = work.subtitle?.trim() || (showMatchesWork ? primary.venue : primary?.title);
+    const subtitle = info(work, "subtitle")?.trim() || (primary && (showMatchesWork ? info(primary, "venue") : info(primary, "title")));
     if (subtitle) heading.append(el("p", "work-subtitle", subtitle));
     if (work.year || work.medium) {
       const meta = el("div", "work-facts");
       if (work.year) meta.append(el("p", "work-year", work.year));
-      if (work.medium) meta.append(el("p", "work-medium", work.medium));
+      if (work.medium) meta.append(el("p", "work-medium", info(work, "medium")));
       heading.append(meta);
     }
 
     if (work.description || work.descriptionZh) {
       const copy = el("div", "work-context-copy");
-      if (work.description) copy.append(paragraphs(work.description, "en"));
-      if (work.descriptionZh) copy.append(paragraphs(work.descriptionZh, "zh-Hant"));
+      const description = info(work, "description");
+      if (description) copy.append(paragraphs(description, chinese && work.descriptionZh ? "zh-Hant" : "en"));
       heading.append(copy);
     }
     const extra = el("div", "detail-extra");
-    if (work.credits) extra.append(el("p", "", work.credits));
-    appendExternalLinks(extra, work.links);
+    if (work.credits) extra.append(el("p", "", info(work, "credits")));
+    appendExternalLinks(extra, work.links, chinese);
     if (extra.childElementCount) heading.append(extra);
     header.append(heading);
-    if (shows.length) header.append(showHistory(shows));
-    page.append(link("All works", "#works", "back-link"), header);
+    if (shows.length) header.append(showHistory(shows, chinese));
+    const tools = el("div", shows.length ? "work-toolbar" : "work-toolbar no-history");
+    tools.append(link(chinese ? "所有作品" : "All works", "#works", "back-link"));
+    const language = el("button", "work-language");
+    language.type = "button";
+    language.setAttribute("aria-label", chinese ? "Switch to English" : "切換至中文");
+    language.setAttribute("aria-pressed", String(chinese));
+    const zh = el("span", chinese ? "selected-language" : "", "中");
+    zh.lang = "zh-Hant";
+    const en = el("span", chinese ? "" : "selected-language", "Eng");
+    en.lang = "en";
+    language.append(zh, document.createTextNode(" / "), en);
+    language.addEventListener("click", () => {
+      workLanguage = chinese ? "en" : "zh-Hant";
+      const position = window.scrollY;
+      main.replaceChildren();
+      renderWork(slug);
+      main.querySelector(".work-language").focus({ preventScroll: true });
+      window.scrollTo({ top: position, behavior: "instant" });
+    });
+    tools.append(language);
+    page.append(tools, header);
 
     const sections = new Map();
     for (const group of work.groups) {
@@ -675,13 +706,13 @@
         part.dataset.textAlign = ["center", "right"].includes(group.textAlign) ? group.textAlign : "left";
         part.dataset.spacing = ["compact", "spacious"].includes(group.spacing) ? group.spacing : "standard";
         const copy = el("div", "installation-copy");
-        if (group.title?.trim()) copy.append(el("h2", "", group.title));
-        if (group.medium?.trim()) copy.append(el("p", "installation-medium", group.medium));
-        if (group.description?.trim()) copy.append(paragraphs(group.description, "en"));
+        if (group.title?.trim()) copy.append(el("h2", "", info(group, "title")));
+        if (group.medium?.trim()) copy.append(el("p", "installation-medium", info(group, "medium")));
+        if (group.description?.trim()) copy.append(paragraphs(info(group, "description"), chinese && group.descriptionZh ? "zh-Hant" : "en"));
         if (copy.childElementCount) part.append(copy);
         if (media.length) {
-          const context = show ? [show.title, show.venue, show.year].filter(Boolean).join(" · ") : "";
-          part.append(renderGallery(media, context, group.layout || "auto", group.imageAlign || "center"));
+          const context = show ? [chinese ? info(show, "title") : show.title, info(show, "venue"), show.year].filter(Boolean).join(" · ") : "";
+          part.append(renderGallery(media, context, group.layout || "auto", group.imageAlign || "center", chinese));
         }
         section.append(part);
       }
@@ -694,38 +725,45 @@
     }
 
     const next = el("nav", "detail-nav");
-    next.setAttribute("aria-label", "More works");
+    next.setAttribute("aria-label", chinese ? "更多作品" : "More works");
     const newer = content.works[index - 1];
     const older = content.works[index + 1];
-    if (newer) next.append(link("Newer · " + newer.title, workLink(newer.slug)));
-    if (older) next.append(link("Older · " + older.title, workLink(older.slug)));
+    if (newer) next.append(link((chinese ? "較新作品 · " : "Newer · ") + newer.title, workLink(newer.slug)));
+    if (older) next.append(link((chinese ? "較早作品 · " : "Older · ") + older.title, workLink(older.slug)));
     if (next.childElementCount) page.append(next);
     main.append(page);
     return work.title;
   }
 
-  function showHistory(shows) {
+  function showHistory(shows, chinese = false) {
+    const info = (entry, key) => chinese ? entry[key + "Zh"] || entry[key] : entry[key];
     const sidebar = el("aside", "show-history");
     const screenings = shows.filter(show => /screening/i.test(show.kind || "")).length;
-    const heading = screenings === shows.length
+    const englishHeading = screenings === shows.length
       ? (shows.length === 1 ? "Screening" : "Screenings")
       : screenings ? "Exhibitions & screenings" : (shows.length === 1 ? "Exhibition" : "Exhibitions");
+    const heading = chinese ? (screenings === shows.length ? "放映" : screenings ? "展覽與放映" : "展覽") : englishHeading;
     sidebar.setAttribute("aria-label", heading);
     sidebar.append(el("h2", "show-history-heading", heading));
     const list = el("ul", "show-history-list");
     for (const show of shows) {
       const row = el("li", "show-history-entry");
-      const title = el("h3", "show-history-title", show.title);
-      if (show.titleZh) title.append(translated(show.titleZh));
+      const title = el("h3", "show-history-title", info(show, "title"));
+      if (show.titleZh && !chinese) title.append(translated(show.titleZh));
+      if (show.titleZh && chinese && show.title !== show.titleZh) {
+        const original = el("span", "translated", show.title);
+        original.lang = "en";
+        title.append(original);
+      }
       row.append(title);
       const details = el("div", "showing-details");
-      if (show.venue) details.append(el("p", "show-history-venue", show.venue));
-      if (show.location) details.append(el("p", "", show.location));
-      const when = [show.dates || show.year, show.kind].filter(Boolean).join(" · ");
+      if (show.venue) details.append(el("p", "show-history-venue", info(show, "venue")));
+      if (show.location) details.append(el("p", "", info(show, "location")));
+      const when = [info(show, "dates") || show.year, info(show, "kind")].filter(Boolean).join(" · ");
       if (when) details.append(el("p", "show-history-date", when));
-      if (show.credits) details.append(el("p", "showing-credits", show.credits));
+      if (show.credits) details.append(el("p", "showing-credits", info(show, "credits")));
       const links = el("div", "show-history-links");
-      appendExternalLinks(links, show.links || []);
+      appendExternalLinks(links, show.links || [], chinese);
       if (links.childElementCount) details.append(links);
       row.append(details);
       list.append(row);
